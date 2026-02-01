@@ -11,7 +11,7 @@ namespace Mi_Diario_de_Bienestar.Data
     {
         //Aqui deberemos personalizarlo con la ip, puerto y el nombre de usuario y password
         private readonly string _connectionString =
-            "Server=192.168.1.136;Port=3306;Database=app_usuarios;Uid=root;Pwd=1234;";
+            "Server=127.0.0.1;Port=3306;Database=app_usuarios;Uid=root;Pwd=1234;";
 
         // Crea la tabla si no existe
         public async Task InitializeAsync()
@@ -61,6 +61,31 @@ namespace Mi_Diario_de_Bienestar.Data
             }
 
             return list;
+        }
+
+        public async Task<RegistroDiario> GetByIdAsync(int id)
+        {
+            using var conn = new MySqlConnection(_connectionString);
+            await conn.OpenAsync();
+            string query = @"
+                SELECT id, fecha, descripcion, actividad_fisica, energia
+                FROM registro_diario
+                WHERE id = @id;";
+            using var cmd = new MySqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            using var reader = await cmd.ExecuteReaderAsync();
+            if (await reader.ReadAsync())
+            {
+                return new RegistroDiario
+                {
+                    Id = reader.GetInt32("id"),
+                    Fecha = reader.GetDateTime("fecha"),
+                    Descripcion = reader.GetString("descripcion"),
+                    ActividadFisica = reader.GetInt32("actividad_fisica"),
+                    Energia = reader.GetInt32("energia")
+                };
+            }
+            return null;
         }
 
         // Insertar registro

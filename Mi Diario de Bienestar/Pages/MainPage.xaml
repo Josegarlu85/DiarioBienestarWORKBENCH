@@ -33,8 +33,58 @@
                     TextColor="White"
                     FontAttributes="Bold"
                     HeightRequest="50"
-                    HorizontalOptions="FillAndExpand"
+                    HorizontalOptions="Fill"
                     Clicked="Button_Clicked"/>
+
+            <CollectionView x:Name="CvEntradas"
+                            HeightRequest="400"
+                            BackgroundColor="#1F1F1F"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10"
+                               Margin="5"
+                               BackgroundColor="#2A2A2A"
+                               CornerRadius="8">
+                        <StackLayout>
+                            <Label Text="{Binding FechaIso}"
+                                       FontSize="16"
+                                       TextColor="#FFA500"
+                                       FontAttributes="Bold"/>
+                            <Label Text="{Binding Descripcion}"
+                                       FontSize="14"
+                                       TextColor="#FFFFFF"/>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Búsqueda por Id -->
+            <Frame Padding="10" BackgroundColor="#1F1F1F" CornerRadius="8">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Buscar entrada por Id"
+                           TextColor="#FFA500"
+                           FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="10">
+                        <Entry x:Name="EntryIdSearch"
+                               Placeholder="Id"
+                               Keyboard="Numeric"
+                               BackgroundColor="#2A2A2A"
+                               TextColor="White"
+                               HorizontalOptions="Fill"/>
+                        <Button x:Name="BtnBuscarPorId"
+                                Text="Buscar"
+                                BackgroundColor="#FF4500"
+                                TextColor="White"
+                                Clicked="BtnBuscarPorId_Clicked"/>
+                    </HorizontalStackLayout>
+                    <Label x:Name="LblBusquedaResultado"
+                           TextColor="White"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Frame>
 
         </VerticalStackLayout>
     </ScrollView>

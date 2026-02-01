@@ -12,7 +12,7 @@ namespace Mi_Diario_de_Bienestar.Models
             public int Id { get; set; }
             public DateTime Fecha { get; set; }
 
-            public string Descripcion { get; set; } = string.Empty;
+        public string Descripcion { get; set; } = string.Empty;
 
             public int ActividadFisica { get; set; }
 
